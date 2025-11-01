@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulário de Dono - RedeMafiosa</title>
+<style>
+body {
+    margin:0;
+    font-family:'Georgia', serif;
+    background: radial-gradient(circle at center, #001a00 0%, #000000 80%);
+    color:#fff;
+    overflow-x:hidden;
+}
+body::before {
+    content:"";
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: repeating-radial-gradient(circle, rgba(0,255,87,0.05) 0%, rgba(0,255,87,0) 30%);
+    animation: pulseBG 3s infinite alternate;
+    pointer-events:none;
+    z-index:-1;
+}
+@keyframes pulseBG {0% { opacity:0.2; } 100% { opacity:0.45; }}
+.container {
+    max-width:900px;
+    margin:60px auto;
+    padding:40px;
+    background:#0a0a0a;
+    border-radius:15px;
+    border:2px solid #00ff57;
+    box-shadow:0 0 10px #00ff57,0 0 25px #00ff57,0 0 45px rgba(0,255,87,0.5),0 0 70px rgba(0,255,87,0.4);
+    animation:neonPulse 0.5s infinite alternate;
+    position:relative;
+}
+@keyframes neonPulse {0% { box-shadow: 0 0 10px #00ff57,0 0 20px #00ff57,0 0 40px rgba(0,255,87,0.4);} 100% { box-shadow: 0 0 20px #00ff57,0 0 50px #00ff57,0 0 90px rgba(0,255,87,0.7);} }
+h1 { text-align:center; color:#00ff57; font-size:3em; margin-bottom:25px; text-shadow:none; font-weight:normal; }
+label, input, textarea, select { font-family:'Georgia', serif; font-size:0.95em; color:#00ff57; text-shadow:none; font-weight:normal; }
+input, textarea, select { width:100%; padding:12px; border:2px solid transparent; border-radius:8px; background:#111; color:#fff; margin-top:6px; transition:0.2s; font-weight:normal; }
+input:focus, textarea:focus { border:2px solid #00ff57; box-shadow:0 0 12px #00ff57; outline:none; }
+input[type="file"] { padding:6px; }
+input[type="submit"] { background:#00ff57; color:#000; font-weight:bold; font-size:1.3em; border-radius:10px; cursor:pointer; margin-top:25px; text-shadow:none; animation:buttonGlow 0.8s infinite alternate; }
+@keyframes buttonGlow {0% { box-shadow:0 0 10px #00ff57;} 100% { box-shadow:0 0 25px #00ff57;} }
+.signature { text-align:center; font-size:2em; color:rgba(0,255,87,0.15); margin-top:25px; }
+.instructions { font-size:0.9em; color:#999; margin-bottom:20px; line-height:1.4; }
+.file-instruction { font-size:0.9em; color:#999; margin-bottom:10px; line-height:1.4; }
+</style>
+</head>
+<body>
+<div class="container">
+<div style="text-align:center;margin-bottom:20px;">
+<img src="https://i.imgur.com/AS2vlMv.png" alt="Logo RedeMafiosa" style="width:100%; max-width:450px; height:auto; filter: drop-shadow(0 0 8px #00ff57) drop-shadow(0 0 18px #00ff57) drop-shadow(0 0 35px rgba(0,255,87,0.7));" />
+</div>
+<h1>Formulário de Dono - Servidor Oficial RedeMafiosa</h1>
+<p class="instructions">Preencha com atenção todas as informações. Apenas candidatos sérios e comprometidos com nosso servidor serão considerados.</p>
+<form action="enviar_discord.php" method="POST" enctype="multipart/form-data">
+<label>Nome Completo:</label><input type="text" name="nome" placeholder="Seu nome completo" required>
+<label>Nick In-Game:</label><input type="text" name="nick" placeholder="Seu nick no servidor" required>
+<label>Nick Do Discord:</label><input type="text" name="nick_discord" placeholder="Seu Discord" required>
+<label>Idade:</label><input type="number" name="idade" placeholder="Ex: 18" required>
+<label>Discord (ou outro contato):</label><input type="text" name="discord" placeholder="Seu Discord ou contato principal" required>
+<label>Quantas horas pode jogar/trabalhar por dia? (importante)</label><input type="text" name="horas" placeholder="" required>
+<label>Experiência em administração de servidores SAMP:</label><textarea name="experiencia" placeholder="Descreva toda sua experiência, cargos anteriores e tempo de atuação." required></textarea>
+<label>Há quanto tempo joga SAMP?</label><input type="text" name="tempo_servidor" placeholder="Ex: 5 anos" required>
+<label>Você participa ativamente de eventos, projetos ou da comunidade do servidor?</label><textarea name="participacao" placeholder="Descreva sua participação e envolvimento" required></textarea>
+<label>Você conhece todas as regras do servidor? Cite as principais: (obs: quantas mais melhor)</label><textarea name="regras" placeholder="Liste as regras que você conhece" required></textarea>
+<label>Como você contribui na comunidade do Discord do servidor?</label><textarea name="discord_servidor" placeholder="Explique sua postura, ajuda e interações no Discord" required></textarea>
+<label>Insira nosso link do Discord do servidor?</label><textarea name="link_discord" placeholder="Link" required></textarea>
+<label>Nos diga, quais plugins principais de uma gamemode RPG</label><textarea name="plugins" placeholder="Plugins" required></textarea>
+<label>Nosso servidor é: RP | PVP| RPG | DRIFT ?</label><textarea name="tipo_servidor" placeholder="Explique aqui" required></textarea>
+<label>Você está disponível e preparado para ser mesmo um Dono?</label><textarea name="preparacao" placeholder="Explique sua postura, no Servidor" required></textarea>
+<label>Motivação para se tornar dono:</label><textarea name="motivacao" placeholder="Explique por que deseja assumir esta responsabilidade." required></textarea>
+<label>Como reagiria em situações de conflito ou abuso no servidor?</label><textarea name="situacoes" placeholder="Explique sua postura em casos críticos." required></textarea>
+<label>Ideias para melhoria do servidor:</label><textarea name="ideias" placeholder="Descreva suas ideias de administração, melhorias ou eventos." required></textarea>
+<label>Como você demonstraria fidelidade e comprometimento com nosso servidor?</label><textarea name="fidelidade" placeholder="Explique como seria um dono exemplar" required></textarea>
+<label>Sabe o que faz um dono?</label><textarea name="sabe_dono" placeholder="Explique como seria um dono exemplar" required></textarea>
+<label>Descreva como agiria em situações extremas, como hacks, cheaters ou conflitos entre jogadores e staff:</label><textarea name="situacoes_extremas" placeholder="Explique sua postura detalhadamente" required></textarea>
+<label>Seu Discord tem mais de 1 ano?</label><input type="text" name="discord_ano" placeholder="Sim/Não" required>
+<p class="file-instruction">É obrigatório que seu Discord tenha mais de 1 ano. Por favor, anexe um print ou foto da sua conta mostrando a antiguidade (seu perfil somente).</p>
+<label>Anexe o print/foto do seu Discord:</label><input type="file" name="print_discord" accept="image/*" required>
+<label>Você é obrigado a ter PC para disponibilidade para ajudar no servidor sendo Rápido, Atento, e trabalhar em (vídeos, Discord, divulgação, etc)</label><input type="text" name="pc_obrigatorio" placeholder="Sim/Não e explique" required>
+<label>Esperamos que seja correto e comprometido, sabendo que está fazendo, pois um dono não é um Staff!</label>
+<label>Após enviar o formulário, iremos analisar, e entraremos em contato pelos meios fornecidos acima (tempo máximo 48h).</label>
+<label>Desejamos a você boa sorte e seja sincero.</label>
+<p>Comprimentos da Equipe [RedeMafiosa]</p>
+<input type="submit" value="Enviar Formulário">
+</form>
+<div class="signature">RedeMafiosa</div>
+</div>
+</body>
+</html>
